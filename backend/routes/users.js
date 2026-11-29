@@ -3,7 +3,7 @@ const jwt = require('jsonwebtoken');
 const db = require('../models/database');
 
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || 'supersecretkeyshare123';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 // Auth Middleware
 const authMiddleware = (req, res, next) => {

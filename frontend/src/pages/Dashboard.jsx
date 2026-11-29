@@ -5,6 +5,8 @@ import { WebRTCContext } from '../context/WebRTCContext';
 import { Search, Loader2, File, Upload, CheckCircle, XCircle, Layers } from 'lucide-react';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 export default function Dashboard() {
     const { user, token, logout } = useContext(AuthContext);
     const { onlineUsers } = useContext(SocketContext);
@@ -29,7 +31,7 @@ export default function Dashboard() {
         setSearchQuery(query);
         if (query.trim().length > 1) {
             try {
-                const res = await axios.get(`http://localhost:5000/api/users/search?query=${query}`, {
+                const res = await axios.get(`${API_URL}/users/search?query=${encodeURIComponent(query)}`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 setSearchResults(res.data);

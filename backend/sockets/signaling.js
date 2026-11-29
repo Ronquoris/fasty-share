@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 const db = require('../models/database');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'supersecretkeyshare123';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 module.exports = function setupSignalingSocket(io) {
     // Middleware to authenticate socket connections

@@ -1,4 +1,9 @@
 require('dotenv').config();
+
+if (!process.env.JWT_SECRET) {
+  console.error('Missing JWT_SECRET environment variable. Copy backend/.env.example to backend/.env and set it.');
+  process.exit(1);
+}
 const express = require('express');
 const http = require('http');
 const cors = require('cors');

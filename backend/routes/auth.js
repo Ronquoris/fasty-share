@@ -5,7 +5,7 @@ const db = require('../models/database');
 
 const router = express.Router();
 
-const JWT_SECRET = process.env.JWT_SECRET || 'supersecretkeyshare123';
+const JWT_SECRET = process.env.JWT_SECRET;
 const TOKEN_EXPIRY = '7d';
 
 // Register User
