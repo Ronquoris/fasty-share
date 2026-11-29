@@ -33,8 +33,8 @@ module.exports = function setupSignalingSocket(io) {
 
         // Update user status in DB
         try {
-            db.prepare('UPDATE users SET isOnline = 1, peerId = ?, lastSeen = datetime("now") WHERE id = ?')
-                .run(socket.id, socket.user.id);
+            db.prepare('UPDATE users SET isOnline = 1, peerId = ?, lastSeen = ? WHERE id = ?')
+                .run(socket.id, new Date().toISOString(), socket.user.id);
 
             // Broadcast to all that this user is online
             socket.broadcast.emit('user-status-changed', {
@@ -105,8 +105,8 @@ module.exports = function setupSignalingSocket(io) {
             console.log(`🔴 User Disconnected: ${socket.user.username} (${socket.id})`);
 
             try {
-                db.prepare('UPDATE users SET isOnline = 0, peerId = NULL, lastSeen = datetime("now") WHERE id = ?')
-                    .run(socket.user.id);
+                db.prepare('UPDATE users SET isOnline = 0, peerId = NULL, lastSeen = ? WHERE id = ?')
+                    .run(new Date().toISOString(), socket.user.id);
 
                 socket.broadcast.emit('user-status-changed', {
                     userId: socket.user.id,
